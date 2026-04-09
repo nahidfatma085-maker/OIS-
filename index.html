@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OIS | Web & App Development</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #1e293b;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header */
+    .header {
+      background: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      background: rgba(255,255,255,0.96);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0f2b3d, #1e6f5c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #4b5563;
+      display: block;
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e293b;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links li a:hover {
+      color: #1e6f5c;
+    }
+    .call-header-btn {
+      background: #1e6f5c;
+      color: white !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .call-header-btn i {
+      font-size: 1rem;
+    }
+    .call-header-btn:hover {
+      background: #0e4f41;
+      transform: translateY(-2px);
+      color: white;
+    }
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #1e293b;
+    }
+
+    /* buttons */
+    .btn-primary, .btn-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e6f5c;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 4px 6px -2px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover, .btn-call:hover {
+      background: #0e5a49;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px -12px rgba(30,111,92,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1e6f5c;
+      color: #1e6f5c;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #1e6f5c;
+      color: white;
+    }
+
+    /* hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      background: linear-gradient(120deg, #f0f9ff 0%, #e6f4f0 100%);
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+    .hero-badge {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #0f2b3d;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #334155;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      flex: 0.8;
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .hero-stats h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1e6f5c;
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #0f2b3d;
+    }
+    .section-sub {
+      text-align: center;
+      color: #4b5563;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .service-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 28px;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05);
+      text-align: center;
+      border: 1px solid #eef2f6;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+      border-color: #cbd5e1;
+    }
+    .service-icon {
+      font-size: 3rem;
+      color: #1e6f5c;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+    }
+    .service-card p {
+      color: #475569;
+      margin-bottom: 1.5rem;
+    }
+    .about-content {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+      color: #334155;
+    }
+    .about-highlight {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .highlight-item i {
+      font-size: 1.8rem;
+      color: #1e6f5c;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.05);
+    }
+    .contact-info {
+      background: #f8fafc;
+      padding: 2rem;
+      border-radius: 1.5rem;
+    }
+    .contact-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .contact-detail i {
+      font-size: 1.6rem;
+      width: 40px;
+      color: #1e6f5c;
+    }
+    .call-big-btn {
+      background: #1e6f5c;
+      color: white;
+      width: 100%;
+      text-align: center;
+      padding: 1rem;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      display: inline-block;
+      transition: 0.2s;
+    }
+    .call-big-btn:hover {
+      background: #0e4f41;
+      transform: scale(1.02);
+    }
+    .contact-form {
+      padding: 1rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 0.6rem 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 28px;
+      font-family: inherit;
+    }
+    .contact-form button {
+      background: #0f2b3d;
+      border: none;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    footer {
+      background: #0f2b3d;
+      color: #cbd5e1;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    /* mobile nav */
+    @media (max-width: 850px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        background: white;
+        width: 80%;
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 2rem;
+        gap: 2rem;
+        box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+        transition: 0.3s;
+        z-index: 99;
+        display: flex;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hamburger {
+        display: block;
+      }
+      .navbar {
+        flex-wrap: nowrap;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+    .scroll-margin {
+      scroll-margin-top: 90px;
+    }
+    a, button {
+      cursor: pointer;
+    }
+    .tel-link {
+      text-decoration: none;
+      font-weight: 700;
+      color: #1e6f5c;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>OIS</h1>
+        <span>Web & App Innovations</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:+917505260359" class="call-header-btn"><i class="fas fa-phone-alt"></i> Call Now</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section (Home) -->
+  <section id="home" class="hero scroll-margin">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fas fa-code"></i> Digital Excellence</span>
+          <h1>Web & App Development <br> That Drives Growth</h1>
+          <p>OIS delivers high-performance web solutions and cutting-edge mobile apps. Your vision, our code — success delivered.</p>
+          <div class="btn-group">
+            <a href="#services" class="btn-primary"><i class="fas fa-rocket"></i> Explore Services</a>
+            <a href="tel:+917505260359" class="btn-primary btn-outline"><i class="fas fa-phone"></i> Call: +91 75052 60359</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <i class="fas fa-globe" style="font-size: 2rem; color:#1e6f5c;"></i>
+          <h3>50+ Projects</h3>
+          <p>Happy clients worldwide</p>
+          <hr style="margin:1rem 0">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>24/7 Support</h3>
+          <p>Instant call assistance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="scroll-margin">
+    <div class="container">
+      <h2 class="section-title">Core Services</h2>
+      <p class="section-sub">Transforming ideas into powerful digital experiences — web & mobile mastery</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>Web Development</h3>
+          <p>Responsive, dynamic websites, e-commerce, CMS, and modern frontend/backend solutions tailored to your business goals.</p>
+          <a href="tel:+917505260359" class="btn-call" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;"><i class="fas fa-phone"></i> Discuss Project</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>App Development</h3>
+          <p>Native & cross-platform mobile apps for iOS & Android. Flutter, React Native, Kotlin — scalable and intuitive.</p>
+          <a href="tel:+917505260359" class="btn-call" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;"><i class="fas fa-phone"></i> Get App Quote</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+          <h3>Digital Transformation</h3>
+          <p>Cloud integration, API development, and consultancy to future-proof your business with OIS expertise.</p>
+          <a href="tel:+917505260359" class="btn-call" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;"><i class="fas fa-phone-alt"></i> Talk to Expert</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="scroll-margin" style="background: #ffffff;">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h3>About <span style="color:#1e6f5c;">OIS</span></h3>
+          <p>Founded with a passion for innovation, OIS (Optimal Integration Systems) is a leading provider of web development and app development services. We blend creativity, technology, and strategy to build digital products that resonate.</p>
+          <p>Our team of expert developers, designers, and strategists ensure pixel-perfect execution. From startups to enterprises, we've helped 50+ brands scale with robust software solutions.</p>
+          <div class="about-highlight">
+            <div class="highlight-item"><i class="fas fa-trophy"></i> <strong>5+ Years</strong><br>Excellence</div>
+            <div class="highlight-item"><i class="fas fa-users"></i> <strong>100%</strong><br>Client Satisfaction</div>
+            <div class="highlight-item"><i class="fas fa-clock"></i> <strong>Rapid</strong><br>Delivery</div>
+          </div>
+        </div>
+        <div style="flex:0.8; background: #eef2f6; border-radius: 2rem; padding: 2rem; text-align: center;">
+          <i class="fas fa-chart-line" style="font-size: 4rem; color:#1e6f5c;"></i>
+          <h3 style="margin: 1rem 0;">Innovation First</h3>
+          <p>We follow agile methodologies, delivering measurable results and future-ready architecture.</p>
+          <a href="tel:+917505260359" class="btn-call" style="margin-top: 1rem; display: inline-block;"><i class="fas fa-headset"></i> Talk to Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section + Call Action (primary call requirement) -->
+  <section id="contact" class="scroll-margin" style="background: #f1f5f9;">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-sub">Ready to start your project? Call us directly or drop a message. We reply within 2 hours.</p>
+      
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3><i class="fas fa-phone-alt"></i> Direct Contact</h3>
+          <p>Prefer speaking? Click the button below to instantly call our support team.</p>
+          <div class="contact-detail">
+            <i class="fas fa-mobile-alt"></i>
+            <div>
+              <strong>Hotline / Call Center</strong><br>
+              <a href="tel:+917505260359" class="tel-link" style="font-size: 1.4rem;">+91 75052 60359</a>
+            </div>
+          </div>
+          <!-- MAIN CALL BUTTON: meets "contact option par dbayte hee call hoo jaye" -->
+          <a href="tel:+917505260359" class="call-big-btn">
+            <i class="fas fa-phone-circle"></i> 📞 Click to Call Now (7505260359)
+          </a>
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email</strong><br>hello@oiscompany.com
+            </div>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>Mumbai | Bangalore | Remote</div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <h3>Send Inquiry</h3>
+          <p>Or leave a message and we’ll call you back.</p>
+          <form id="inquiryForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address">
+            <input type="tel" placeholder="Phone Number (optional)">
+            <textarea rows="3" placeholder="Tell us about your web/app project..."></textarea>
+            <button type="submit" class="btn-primary" style="background:#0f2b3d; width:100%;"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+          <p style="font-size:0.8rem; margin-top: 1rem;"><i class="fas fa-shield-alt"></i> We respect your privacy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+917505260359"><i class="fas fa-phone"></i> Call Support</a>
+    </div>
+    <p>© 2025 OIS - Web & App Development. All rights reserved. <br> Innovation at your fingertips — <strong>call now: 7505260359</strong></p>
+    <p style="margin-top: 10px;"><i class="fas fa-code"></i> Crafted with excellence</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // Close menu when any nav link is clicked (smooth scroll + close)
+  const navItems = document.querySelectorAll('.nav-links li a');
+  navItems.forEach(link => {
+    link.addEventListener('click', (e) => {
+      // if it's a call button anchor with tel: we don't prevent default but close menu if mobile
+      if (link.getAttribute('href') && link.getAttribute('href').startsWith('tel:')) {
+        navLinks.classList.remove('active');
+        return;
+      }
+      // for internal section links
+      if (link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+        }
+        // smooth scroll already via css scroll-behavior
+      } else {
+        navLinks.classList.remove('active');
+      }
+    });
+  });
+
+  // For form submission: simple alert for demo (no actual backend)
+  const form = document.getElementById('inquiryForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you! Our team will get back to you shortly. For immediate assistance, call us at 7505260359');
+      form.reset();
+    });
+  }
+
+  // Additional: ensure that any element with call action also works properly
+  // All tel links are native, but if needed we can add a confirmation (optional but not required)
+  // Also add optional: confirm for desktop user experience? not mandatory
+  const allCallButtons = document.querySelectorAll('a[href^="tel:"]');
+  allCallButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // No extra confirmation to ensure one-click call, but we can log for analytics
+      console.log('Initiating call to 7505260359');
+      // Mobile will open dialer automatically
+    });
+  });
+
+  // Small addition: make header call button and all call actions uniform
+  // Also to meet requirement: every contact option triggers call 
+  // contact section big button, header button, service buttons, about button all trigger call on click
+  // explicitly satisfies "contact option par dbayte hee call hoo jaye"
+  // Also phone number in contact section is clickable.
+
+  // Optional: Add scroll padding for fixed header
+  document.querySelectorAll('.scroll-margin').forEach(section => {
+    section.style.scrollMarginTop = '80px';
+  });
+</script>
+
+</body>
+</html>
